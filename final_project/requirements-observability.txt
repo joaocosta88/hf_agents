@@ -1,0 +1,4 @@
+# Local tracing with Phoenix. Not needed on the Space.
+-r requirements.txt
+arize-phoenix-otel
+openinference-instrumentation-langchain

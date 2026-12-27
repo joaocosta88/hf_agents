@@ -59,6 +59,24 @@ python chat.py
 
 It uses the same model and tools, and remembers the conversation until you quit (`exit` or Ctrl-D). It doesn't use the `FINAL ANSWER:` format or the review step. Each message calls the Anthropic API.
 
+### Seeing what the agent does
+
+[Phoenix](https://arize.com/docs/phoenix) records every run locally: each step, prompt, tool call, token count and timing. It needs Docker.
+
+```bash
+pip install -r requirements-observability.txt
+docker compose up -d
+```
+
+Add this to `.env`:
+
+```
+PHOENIX_COLLECTOR_ENDPOINT=http://localhost:6006
+```
+
+Open http://localhost:6006 and then use `chat.py` or `app.py` as usual.
+Remove the line from `.env` to turn tracing off. `docker compose down` stops Phoenix and keeps the data; `docker compose down -v` deletes it. Phoenix runs without a login, so keep its port on `127.0.0.1`.
+
 ### Tests
 
 ```bash

@@ -196,4 +196,5 @@ class StateGraphAgent:
         log(f"Q {task_id[:8]}: {question[:200]} {file_name or ''}")
         state = {"messages": [HumanMessage(question)], "task_id": task_id, "file_name": file_name or "",
                  "steps": 0, "reminded": False, "reviewed": False, "final_answer": ""}
-        return alfred.invoke(state, {"recursion_limit": 150})["final_answer"]
+        config = {"recursion_limit": 150, "run_name": "gaia question", "metadata": {"task_id": task_id}}
+        return alfred.invoke(state, config)["final_answer"]

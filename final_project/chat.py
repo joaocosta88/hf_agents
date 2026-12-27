@@ -1,9 +1,12 @@
 """Talk with the agent in the terminal. app.py is the entry point for the course certification."""
+import uuid
+
 from langchain_core.messages import HumanMessage, SystemMessage
 from langgraph.graph import END, START, MessagesState, StateGraph
 
 import agent
 from prompts import CHAT_PROMPT
+from tracing import setup_tracing
 
 
 def assistant(state):
@@ -27,11 +30,12 @@ g.add_edge("tools", "assistant")
 graph = g.compile()
 
 
-def reply(history, text):
+def reply(history, text, session_id=""):
     """Runs one turn, printing as it goes, and returns the history including that turn."""
     messages = history + [HumanMessage(text)]
     state = {"messages": messages}
-    config = {"recursion_limit": 2 * agent.MAX_STEPS}
+    # the session id groups the turns of one chat together in Phoenix
+    config = {"recursion_limit": 2 * agent.MAX_STEPS, "run_name": "chat turn", "metadata": {"session_id": session_id}}
     for mode, data in graph.stream(state, config, stream_mode=["updates", "values"]):
         if mode == "values":
             messages = data["messages"]
@@ -45,6 +49,8 @@ def reply(history, text):
 
 
 def main():
+    setup_tracing()
+    session_id = str(uuid.uuid4())
     print("Ask anything. Type 'exit' or press Ctrl-D to quit.")
     history = []
     while True:
@@ -58,7 +64,7 @@ def main():
         if not text:
             continue
         try:
-            history = reply(history, text)
+            history = reply(history, text, session_id)
         except KeyboardInterrupt:
             print("\nInterrupted.")
         except Exception as e:

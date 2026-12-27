@@ -9,6 +9,7 @@ from dotenv import load_dotenv
 load_dotenv() 
 
 from agent import StateGraphAgent
+from tracing import setup_tracing
 
 # (Keep Constants as is)
 # --- Constants ---
@@ -179,6 +180,7 @@ with gr.Blocks() as demo:
     )
 
 if __name__ == "__main__":
+    setup_tracing()
     print("\n" + "-"*30 + " App Starting " + "-"*30)
     # Check for SPACE_HOST and SPACE_ID at startup for information
     space_host_startup = os.getenv("SPACE_HOST")
