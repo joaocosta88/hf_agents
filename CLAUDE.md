@@ -6,8 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Git workflow
 
-- Never commit directly to `main`. Branch from an up-to-date `main`, named by type: `feat/...`, `fix/...`, `docs/...`, `chore/...`. Merge through a pull request.
-- Keep history linear, with no merge commits: update a branch with `git rebase origin/main`, and merge with `gh pr merge --rebase --delete-branch`.
+- Never commit directly to `main`. Branch from an up-to-date `main`, named by type: `feat/...`, `fix/...`, `docs/...`, `chore/...`. No pull request is needed unless asked for.
+- Keep history linear, with no merge commits: rebase the branch on `origin/main`, then from `main` run `git merge --ff-only <branch>` and push. Merge and push only when asked.
 - After rebasing a pushed branch, use `git push --force-with-lease`. Never force-push `main`.
 - Commit messages follow [Conventional Commits](https://www.conventionalcommits.org): `feat: ...`, `fix: ...`, `docs: ...`, `chore: ...`.
 
