@@ -2,9 +2,21 @@
 
 Final project for the HF agents course, using LangGraph + Claude.
 
-Flow: `load_file -> assistant <-> tools -> finalize -> review -> END`. If it runs out of steps (25) it gets forced to answer. If there's no `FINAL ANSWER:` line it gets reminded once, and a second Claude call reviews the answer and can send it back once for a fix.
+## How it works
 
-Tools are in `tools/`: web search/fetch (Anthropic server tools), wikipedia (incl. old revisions), youtube transcripts, a python runner and a small chess engine. 
+Flow: `load_file -> assistant <-> tools -> finalize -> review -> END`, defined in `agent.py`.
+
+- **Answer:** the agent must end with a `FINAL ANSWER:` line. If it's missing, it gets reminded once.
+- **Review:** a second Claude call checks the answer and can send it back once for a fix.
+- **Step limit:** after 25 steps the agent has to answer with what it has, and the review is skipped.
+- **Attachments:** images and PDFs are sent to Claude directly. Spreadsheets, audio and other files are turned into text first.
+
+Tools are in `tools/`:
+
+- **Run by Anthropic:** web search and fetch.
+- **Run on your machine:** Wikipedia (including old revisions), YouTube transcripts, a small chess engine and a Python runner. The Python runner is **not a sandbox**: code written by the model runs with your user's permissions.
+
+`app.py` and `chat.py` share the same model and tools, but `chat.py` has its own simpler graph.
 
 ## Running locally
 
