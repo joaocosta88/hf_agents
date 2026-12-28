@@ -4,7 +4,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 `final_project/` and `pokebattle/` are independent projects that share no code, each with its own `.venv`. Before working on one, read its README: it covers setup, how to run it and how it works. No linter or build step is configured.
 
-Commit messages follow [Conventional Commits](https://www.conventionalcommits.org): `feat: ...`, `fix: ...`, `docs: ...`, `chore: ...`.
+## Git workflow
+
+- Never commit directly to `main`. Branch from an up-to-date `main`, named by type: `feat/...`, `fix/...`, `docs/...`, `chore/...`. Merge through a pull request.
+- Keep history linear, with no merge commits: update a branch with `git rebase origin/main`, and merge with `gh pr merge --rebase --delete-branch`.
+- After rebasing a pushed branch, use `git push --force-with-lease`. Never force-push `main`.
+- Commit messages follow [Conventional Commits](https://www.conventionalcommits.org): `feat: ...`, `fix: ...`, `docs: ...`, `chore: ...`.
 
 ## final_project
 
