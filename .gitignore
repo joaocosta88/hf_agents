@@ -26,3 +26,6 @@ flagged/
 .DS_Store
 .idea/
 .vscode/
+
+# Local Showdown server (cloned, see pokebattle/README.md)
+pokebattle/pokemon-showdown/
